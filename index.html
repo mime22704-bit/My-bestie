@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Bestiol ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe1eb, #fff5f8, #f9d2e1);
+  font-family: Georgia, serif;
+  color: #a85578;
+  overflow-x: hidden;
+  padding: 25px 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+h1 {
+  font-size: 32px;
+  font-style: italic;
+  color: #bd6688;
+}
+
+.subtitle {
+  color: #bd8299;
+  font-size: 15px;
+}
+
+.envelope {
+  font-size: 110px;
+  margin: 30px 0 15px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  background: #d889a7;
+  color: white;
+  padding: 14px 30px;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d889a744;
+}
+
+button:hover {
+  background: #c66f91;
+}
+
+.letter {
+  display: none;
+  background: #fffafd;
+  border: 1px solid #f4d1df;
+  border-radius: 22px;
+  padding: 27px 22px;
+  margin-top: 25px;
+  line-height: 2.2;
+  box-shadow: 0 8px 30px #c7799840;
+  animation: appear 1.2s ease;
+  text-align: center;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter h2 {
+  color: #c46d90;
+  font-size: 23px;
+}
+
+.letter p {
+  font-size: 15px;
+  color: #97647a;
+}
+
+.english {
+  direction: ltr;
+  font-style: italic;
+  color: #bd6688 !important;
+  padding: 12px 0;
+}
+
+.divider {
+  color: #e3a0b9;
+  font-size: 23px;
+  margin: 10px;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #bd8299;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  color: #d77d9c;
+  animation: fall 6s linear forwards;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Someone Special ♡</h1>
+
+<p class="subtitle">
+I have something to tell you...
+</p>
+
+<div class="envelope" id="envelope"
+onclick="openLetter()">💌</div>
+
+<button id="openBtn" onclick="openLetter()">
+Open your letter ♡
+</button>
+
+<div class="letter" id="letter">
+
+<h2>To my Bestiol ♡</h2>
+
+<div class="divider">୨୧</div>
+
+<p>
+ممكن تلاقي كثير أخطاء في هذي الرسالة، بس أحاول أعمل أي شيء عشان أعبر لك عن شكري لكل الأشياء اللي تعملها عشاني
+<br><br>
+وتخيل إني ممكن أتعلم البرمجة خصيصاً عشانك ♡
+</p>
+
+<p class="english">
+I just want to say thank you, Bestiol,
+for always making me happy.
+</p>
+
+<div class="divider">♡</div>
+
+<p>
+وبدي أحكيلك كمان إنه ما تخليني أكون سبب في تضييع دراستك أو التأثير على مستواك
+<br><br>
+ركز بدراستك، وأنا عمري ما زعلت بسبب شيء تافه مثل تأخرك بالرد، بالعكس رح أتفهمك، وأنا بنفسي بحكيلك إن دراستك أهم
+<br><br>
+ما بدي أي شيء يأثر على مستقبلك أو على الأشياء اللي بتطمح تحققها
+</p>
+
+<div class="divider">୨୧</div>
+
+<p>
+وبس يعني، قلت أجرب أول تجربة إلي بصنع شيء خاص إلك، أو أي شيء ممكن يسعدك، زي ما إنت بتسعدني كل يوم
+<br><br>
+I hope this little surprise makes you smile ♡
+</p>
+
+<div class="divider">♡</div>
+
+<h2>With love, always ♡</h2>
+
+<p>Made especially for you.</p>
+
+</div>
+
+<div class="footer">
+A little surprise, made with love ♡
+</div>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("openBtn").style.display = "none";
+  document.getElementById("envelope").innerHTML = "💗";
+  document.getElementById("envelope").style.animation = "none";
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 700);
+</script>
+
+</body>
+</html>
